@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p=2 无法表示成 2n+1。p=15,n=7 通过等式和下界，素性为假。n=0 迫使 p=1，同时违反素性与下界。对 p=17，只有 n=8 产生义务。",
+      "clause": "prime-parameters",
+      "conclusion": "每个同时满足素性、半长等式与阈值的数对都产生一个排列存在性义务。若 p 固定而 n 取其他值，等式前件为假。",
+      "definitions": "Nat.Prime p 表达通常的自然数素性。p=2n+1 把 p 限定为奇数，同时指定 n 为小于 p 的正代表元个数的一半。原文中的合格正整数可直接取同值的自然数。",
+      "dependencies": "Nat.Prime、自然数加乘和等式共同确定参数域。数学解释用奇数的唯一半长和素模剩余类形成素域的事实。",
+      "hypotheses": "原文第 10 页的 Let p = 2n + 1 be an odd prime 是第二部分两个断言共用的前提。Lean 将素性和等式依次列为蕴含前件，本分支再加 13<p。",
+      "nonvacuity": "p=17,n=8 与 p=19,n=9 都满足全部前件。p=17 的排列 (1,4,7,2,5,8,3,6) 的邻差经模约化只取阶为 16 的 5 和 14。",
+      "quantifiers": "∀ p n : ℕ 位于见证之前。任给原文的奇素数 p，n=(p−1)/2 唯一，因此对满足条件的数对逐一量化等价于对原文的每个奇素数量化。p 与 n 都已确定，随后才选择排列。",
+      "scope_and_credit": "README 第 5 行的 such prime 回指第 13 行，Target 第 4 行保留孙智伟与侯庆虎在第二部分共同使用的奇素数前提。https://arxiv.org/pdf/1309.1679v9#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=13,n=6 被严格阈值排除。若把阈值放宽到包含 13，模 13 原根为 {2,6,7,11}，可由原根 2 的与 12 互素的指数得到。在标签差的整数范围 [−5,5] 内只有 ±2 对应这些原根，所以边保持奇偶性，无法遍历奇偶两类。p=19 仍满足邻差条件的适用前件，邻和分支的首个适用素数是 p=23。",
+      "clause": "strict-difference-threshold",
+      "conclusion": "p=17 是有向邻差分支的第一个素数义务，p=19 也在内。素数 p=547 满足阈值，因而同样产生义务。",
+      "definitions": "原文 When p > 13 与 13 < p 是同一个严格不等式。纸面的 545 属评注报告的有限核验范围。",
+      "dependencies": "该界使用 ℕ 的严格序，配合素性及半长等式排除空排列和 p−1 的截断边界。有限核验口径是 13<p<545 且 p 为素数，最大纳入素数为 541。",
+      "hypotheses": "仍须有 Nat.Prime p 与 p=2n+1。从 p>13 及等式得 n≥7，n=7 对应的 p=15 为合数，故实际 n≥8。",
+      "nonvacuity": "p=17,n=8 的合格循环 (1,4,7,2,5,8,3,6) 给出模 17 的邻差 (14,14,5,14,14,5,14,5)，其中 5⁸=14⁸=−1 且 5¹⁶=14¹⁶=1。",
+      "quantifiers": "给定 p,n，第三个蕴含前件为 13<p，成立后才触发 ∃ a。对所有满足三项前件的 p,n 应用同一断言，量化范围无上界。",
+      "scope_and_credit": "README 第 13 行及 Target 第 4 行承接孙智伟与侯庆虎于 2013 年 9 月 7 日提出的邻差阈值。评注 3.5(a) 报告的有限核验有单独的登记引文。https://arxiv.org/pdf/1309.1679v9#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小合格长度为 8。循环允许选择任一起点，旋转保留全部有向边。可在证明中把标签 1 旋到首位，纸面和冻结陈述本身允许其他首项及末项。",
+      "clause": "existential-permutation",
+      "conclusion": "纸面和 Lean 中的见证可按上述两向构造互换，且保持每条边。两项第二部分断言各选自己的排列。若否证冻结命题，需要一个合格数对及该数对下所有候选排列均失败的论证。",
+      "definitions": "Fin n ≃ Fin n 是从位置 {0,…,n−1} 到标签下标 {0,…,n−1} 的双射。位置 k−1 上的纸面标签 i_k=(a(k−1)).val+1。纸面排列反向给出 a(k−1)=i_k−1，由每个标签恰出现一次得到双射。",
+      "dependencies": "Equiv 的双射性负责覆盖，Fin 的 val 加一负责标签转换，finRotate 负责循环。邻差原根条件位于该见证之后。",
+      "hypotheses": "准入数对满足素性、半长等式与严格下界。纸面一条编号循环等价于选取一个线性代表并添加回边。表示 a 的双射条件保证可逆和逐项无重无漏。",
+      "nonvacuity": "取 p=17,n=8 时，纸面排列 (1,4,7,2,5,8,3,6) 对应按位置给出的零基值 (0,3,6,1,4,7,2,5)。两列各遍历自己的完整域，所有差的阶为 16。",
+      "quantifiers": "先对 p,n 全称量化，再在三个前件之后存在量化 a，最后用同一见证 a 对每个位置 i 全称量化。a 可随 p,n 变动。此存在量词允许多个见证。",
+      "scope_and_credit": "README 第 5 行和 Target 第 5 行对应孙智伟与侯庆虎在 When p > 13 后重新引入的循环排列。https://arxiv.org/pdf/1309.1679v9#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j.val=0 映到 1，j.val=n−1 映到 n。p=17 时，1 和 8 均在枚举域内，0 和 9 均在域外。标签范围的端点与排列的首末位置是不同的概念。",
+      "clause": "lower-half-labels",
+      "conclusion": "纸面两端标签 1 和 n 均出现一次，其他中间标签也各一次。有限域零元及 n+1 至 p−1 的代表元都不会作为标签。",
+      "definitions": "j.val 的范围是 0≤j.val<n。在 ℕ 中加一得 1≤j.val+1≤n，随后映入 ZMod p。由 n=(p−1)/2<p，这 n 个正代表元在模 p 下仍互异。",
+      "dependencies": "Fin.val 的范围、自然数加一、ZMod 的自然数强制转换及 a 的双射性共同给出标签的覆盖与单射。",
+      "hypotheses": "p=2n+1 且 p>13 使区间处于 1 到 p−1 的下半段。素性用于解释模 p 的域结构，值域和模约化的单射性已经由大小关系保证。",
+      "nonvacuity": "p=17 的全部八个标签出现在 (1,4,7,2,5,8,3,6) 中。它包含模 17 非平方元 5，也包含平方元 1，直接体现区间取法。",
+      "quantifiers": "对见证 a 的每个位置 i，标签函数施于 a i 及其后继位置的 a 值。随 i 遍历 Fin n，标签函数的输入随双射遍历全部 Fin n。",
+      "scope_and_credit": "README 第 5 行及 Target 第 5、7 行保留原文第二部分的整数半区间。第 11 页猜想 3.6 使用同样大小的平方剩余集合作为标签，是原文的另一命题。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i.val=0 产生首项到第二项的边，i.val=n−2 产生倒数第二项到末项的边，i.val=n−1 产生末项到首项的边。任一边的原根条件失败即淘汰该见证。",
+      "clause": "every-directed-edge",
+      "conclusion": "恰有 n 个按起始位置编号的检验。检验逐边独立施加原根条件，允许边值重复。原文的 all the n adjacent differences 正是这一全称要求。",
+      "definitions": "每个位置 i 指向 finRotate n i。以纸面一基编号计，k<n 时的边为 i_k 到 i_(k+1)，k=n 时为 i_n 到 i_1。",
+      "dependencies": "有限下标的全称量词与 finRotate n 定义检验的次数和后继位置，IsPrimitiveRoot 提供每条边的乘法条件。",
+      "hypotheses": "合格 p,n 保证 n≥8。a 是标签双射，故每条边连接两个不同的标签，边所对应的差在 ZMod p 中非零。",
+      "nonvacuity": "p=17 的合格循环的八条有向边只产生 5 和 14，其中 14 出现五次，5 出现三次。八条边全部通过，说明全称检验允许重复差值。",
+      "quantifiers": "∃ a 的作用域内有 ∀ i : Fin n。固定一个见证后，每个有限位置都须通过同一个原根判据。",
+      "scope_and_credit": "README 第 5 行及 Target 第 6–8 行保留两位提出者要求的逐边条件。第 11 页评注 3.5(b) 的互异性观察属于另一种排列。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 p=19 的合格循环 (1,5,2,8,6,3,9,7,4)，首条有向差 1−5≡15，且 15⁹≡18、15⁶≡11、15¹⁸≡1。该固定边反向所得 4 满足 4⁹≡1，乘法阶小于 18。",
+      "clause": "current-minus-successor",
+      "conclusion": "将 a(k−1) 和循环后继的 a 值翻回纸面标签，直接得到 i_k−i_(k+1) 的模 p 类。把整条循环反向可为反向差的存在句重新选取见证，但同一有序代表逐边的差及是否为原根仍取决于方向。",
+      "definitions": "label 的返回类型是 ZMod p。因此两个正标签先进入剩余类环，再作减法。对自然数标签 u,v，边值等于整数 u−v 在 ZMod p 中的类。负值按模 p 约化，自然数截断与绝对值均未进入表达式。",
+      "dependencies": "标签类型决定减法在 ZMod p 内进行。finRotate n 识别后项，整数到剩余类的环同态保持带符号差，IsPrimitiveRoot 按结果的乘法阶判定。",
+      "hypotheses": "p 为素数且 p=2n+1>13。不同正标签的整数差落在 [−(n−1),n−1] 并排除零，因此这一区间的正负号在计算时有明确意义。",
+      "nonvacuity": "p=19 的这一循环产生邻差 (15,3,13,2,3,13,2,3,3)。四个不同剩余类的十八次幂均为 1，九次幂均为 18，六次幂按 (2,3,13,15) 的次序为 (7,7,11,11)，故全部边合格。",
+      "quantifiers": "对固定排列的每个 i，以 a i 对应的标签作被减数，以 a (finRotate n i) 对应的标签作减数。",
+      "scope_and_credit": "README 第 5 行的有向差列与 Target 第 8 行的操作数顺序逐项对应孙智伟和侯庆虎在原文列出的次序。管理登记的英文和中文 value 也明确采用当前项减下一项。https://arxiv.org/pdf/1309.1679v9#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=17 时 (2,5,8,3,6,1,7,4) 的开路径差为 (14,14,5,14,5,11,3)，每项阶为 16。回边为 4−2=2，且 2⁸≡1，故闭合后失败。若强制首项为 1 且末项为 n，在合格参数 p=19,n=9 下闭合差将是 8，其六次幂为 1，这会引入原文没有的限制。",
+      "clause": "last-to-first",
+      "conclusion": "目标规定末项减首项也是原根，并由同一条定向规则纳入首尾闭合。README 和登记双语题面均显式列出该项。",
+      "definitions": "finRotate n 按下标加一后绕回零。对 i.val=n−1，finRotate n i 的值为 0。此时表达式化为最后一个标签减第一个标签的模 p 类。",
+      "dependencies": "闭合由 finRotate n 的末位回绕与对 Fin n 的全称量词共同获得。label 与域减法在回边与内部边使用相同定义。",
+      "hypotheses": "三个参数前件保证 n≥8，首末位置不同，且 a 的双射性保证首末标签不同。a 的首、末取值没有额外等式约束。",
+      "nonvacuity": "p=17 时 (1,4,7,2,5,8,3,6) 的回边为 6−1=5，乘法阶为 16。旋转后的 (4,7,2,5,8,3,6,1) 也合格，其回边为 1−4≡14，乘法阶同为 16。",
+      "quantifiers": "末位置 i.val=n−1 出现在同一个 ∀ i : Fin n 下，和前 n−1 条边一样使用已经选定的 a。",
+      "scope_and_credit": "README 第 5 行和 Target 第 6–8 行对应两位提出者明列的 i_n−i_1。原文第 12 页的猜想 3.9 明订固定首末标签，属于不同的问题。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=12",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 d=0，正次幂为零，直接失败。若 d=1，则 d¹=1，而 p−1≥16 不整除 1。非零本身不足以保证原根，例如 p=17 时 d=2 的阶为 8。p−1 的自然数减法在合格分支等于通常的正整数差。",
+      "clause": "primitive-root-modulo-prime",
+      "conclusion": "纸面原根条件给出幂等式和全部指数的整除性。反过来，Lean 的幂等式给出一个正的单位幂次数，整除性排除更小的正次数，于是 d 的阶为 p−1，生成素域乘法群。",
+      "definitions": "IsPrimitiveRoot d k 表达 dᵏ=1 且 ∀ l : ℕ, dˡ=1 → k∣l。对 k=p−1>0，这等价于 d 的乘法阶恰为 k。素域 ZMod p 的非零元构成大小为 p−1 的循环群，所以这也等价于 d 是整个乘法群的生成元。",
+      "dependencies": "Mathlib 提供 ZMod p 及其幂运算、IsPrimitiveRoot 的准确阶判据和 Fin n 上的索引工具。数学对应依赖素域非零元的群阶及有限群中元素阶整除群阶。",
+      "hypotheses": "Nat.Prime p 使 ZMod p 为素域。p>13 使 p−1 为正，从而 dᵖ⁻¹=1 强制 d 非零且可逆。该谓词所用的乘法、乘方和单位元已有于 ZMod p，其写法无需在命题里额外量化域实例。",
+      "nonvacuity": "p=17 的见证只用 d=5 和 d=14。二者的十六次幂均为 1，八次幂均为 −1，排除 16 的全部真因子作为阶。p=19 的实例通过对 18 的素因子 2、3 对应的九次幂、六次幂检查。",
+      "quantifiers": "每个 i 各有一个差的剩余类 d，须满足 IsPrimitiveRoot d (p−1)。其中每个使 dˡ=1 的自然数 l 都须被 p−1 整除。",
+      "scope_and_credit": "README 第 5 行、Target 第 8 行和管理双语题面对齐原文的 primitive roots modulo p。第 3 页定理 1.5 的边值是非零平方元，第 11 页评注 3.5(b) 给的是边值互异性。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "q=7 被第一部分排除，q=8 已在范围内。p=13 排除于邻差分支。p=17,19 触发邻差义务，邻和分支从 p=23 开始。相同 p 下无须同一排列同时给出邻和与邻差。",
+      "clause": "independent-source-assertion",
+      "conclusion": "Target 的唯一闭合 Prop 表达第二部分的邻差存在性。README 的 prove or disprove 与管理端中英文的提问是对该 Prop 判断真假的邀请，分别对应证明此 Prop 与证明其否定。",
+      "definitions": "第一部分的顶点是 F_q 的所有元素，含 0，边值为域内循环邻和。第二部分的两个断言都排列 {1,…,n}，各自的边值是循环邻和及当前项减下一项的循环邻差。三者每条边都要求相应域的乘法生成元。",
+      "dependencies": "独立性的判定来自固定 PDF 第 10 页重复出现的 there is a circular permutation 和两条不同前件。冻结代码的 Fin n、ZMod p 以及单个 ∃ a 配合差式，确定登记的分支。",
+      "hypotheses": "第一部分允许任意有限域 q>7，包括非素数阶。第二部分的两个分支共用 p=2n+1 且 p 为奇素数，但各用自己的严格下界。冻结声明取最后一句及共用前提。",
+      "nonvacuity": "评注的 F₉ 和 F₁₁ 实例各枚举全域，已重算包括回边在内的邻和，其阶分别为 8 和 10。半区间邻和从 p=23 开始，独立算例 (1,4,3,2,5,6,8,7,10,11,9) 的模 23 邻和为 (5,7,5,7,11,14,15,17,21,20,10)，逐项满足 d²≠1、d¹¹≠1、d²²=1，故阶均为 22。半区间邻差的最小适用参数 p=17 也有已逐边核对的八项循环。",
+      "quantifiers": "第一部分对每个合格有限域选取全域编号。第二部分先取奇素数 p=2n+1，再分别在 p>19 和 p>13 下各自引入一个存在量词。即使 p>19 使两个前件同时成立，两个排列变量也在各自作用域内。",
+      "scope_and_credit": "原文标题处注明 joint with Qing-Hu Hou。第一部分题注 2013 年 9 月 5 日，第二部分题注 2013 年 9 月 7 日。论文作者是孙智伟，两位是猜想共同提出者。评注 3.5(a) 的核验及两例与设问出处分别登记。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ad0817107dbf5d640e60c0fd8924ac0dd3629ca54138f23ccd31c1bd6c8c39e",
+  "repository": "lean4human/L4H-20261215-035538-913F-SunHouPrimitiveCyclicDifferencesOnPrimeHalfIntervals",
+  "reviewer_operation": "site-review-RuD4SzosPO0D7sSXHlSs0a_XqrQmGAoCoiZ3ZrGHmhk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 共有 19 页。SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与固定目录 identity.json 及实现回执一致。固定摘录 paper.txt 的 SHA-256 为 9d21f9eb5a67841b9d157ef5b3dcaea87b34fac9e3a4125d3eb94cefe20a3d9a。直接从 PDF 读取印刷页 10–11，也核对摘录第 418–451 行和实现回执所指 source-item.json 的三段转写。首页署名 Zhi-Wei Sun，题名 Some new problems in additive combinatorics，刊于 Nanjing Univ. J. Math. Biquarterly 36 (2019), no. 2, 134–155。首页的 arXiv:1309.1679v9 及 2 Mar 2020 与登记相符，登记 DOI 标识同一 arXiv 编号。卷期年、固定版本年与猜想提出年分别为 2019、2020、2013。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11\n\n第 10 页标题处署有 joint with Qing-Hu Hou。原文 3.5(i) 题注 2013-09-05，断言对每个阶 q>7 的有限域，存在全域编号，使 a₁+a₂,…,a_q+a₁ 都为本原元。3.5(ii) 题注 2013-09-07，以奇素数 p=2n+1 为共同前提。随后 p>19 的一句独立选择一个半区间排列，检验 i₁+i₂,…,i_n+i₁。p>13 的下一句另行选择排列，检验 i₁−i₂,…,i_n−i₁。两句各含完整的存在量词与末项到首项的边。两项重叠时对排列分别有存在性要求。冻结标题、README 第 5、9、13 行、管理双语正文和唯一 Lean Prop 都取最后一句及共同前提。原文两处假设和结论的次序在管理题面中以陈述加假设栏表达。https://arxiv.org/pdf/1309.1679v9#page=10\n\n固定论文第 10 页评注 3.5(a) 原句报告第一部分的素数阶及第二部分的素数均检验至小于 545。分支适用的精确口径分别为素数 7<q<545、19<p<545 及 13<p<545。报告覆盖的最大素数为 541，冻结邻差分支下一适用的素数是 547。所引 F₉ 与 F₁₁ 例在第 10 至 11 页，均属于第一部分。按 F₉=F₃[x]/(x²+1) 重算，九条循环邻和均为 ±x±1，这四种元素的四次幂均为 −1，八次幂均为 1。模 11 的十一条邻和依次为 (6,2,8,6,8,2,7,6,2,6,2)，各阶为 10。两例都计入闭合边。登记第二条参考文献是对有限核验报告的普通引文，targetRegistration.priorCredit 明确将其在本题中的适用范围限于邻差断言。本次独立运算逐边复核纸面两例及本分支的边界样例。整个小于 545 的范围采用论文的报告口径。另行核对的 p=23 邻和例和 p=17、19 邻差例均为本次审核中的独立算例。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11\n\n第 11 页评注 3.5(b) 的 a_k=g^(k−1) 遍历非零元。其循环邻差为相应 g 的幂乘 1−g，循环邻和为相应 g 的幂乘 1+g，在所给 q>3 范围内分别遍历非零元。这给出各自互异性。第 3 页定理 1.5 排列非零平方元并要求邻边值遍历非零平方元，第 11 页猜想 3.6 也采用平方剩余作标签。固定档案中的 3.8 检验带偏移的邻积，3.9 则排列 0 到 n，固定首末项并检验邻和与 n−1、n+1 互素。实现回执列出的两条相关题目归入各自题号。这些题目的区别由原文规定的标签域和边运算确定。https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=11 https://arxiv.org/pdf/1309.1679v9#page=12\n\n管理 admin-current.json 与 registered-context.json 的 body 相等。永久号为 L4H-20261215-035538-913F-SunHouPrimitiveCyclicDifferencesOnPrimeHalfIntervals，内部号为 6b20ba3ade896e54160f913f，登记修订为 1。review-context.json 与 coordinates.json 一致，review-entry.original.json 去除 reviewerOperation 后也相等。静态审核状态为 awaiting_review，来源提交为 62baf0d8adbf9a5439bdb7e83ded6a84f0e04e14，和管理仓库 publicationUrl 的提交一致。重算 README SHA-256 为 1e04fd89df0d320286e3af2290d1d8c3d7ef67c36575915d21f3e44d4847b131。Target 与管理 leanStatement 解码后的 UTF-8 字节相同，含末尾换行，其 SHA-256 为 693fdd32ee8790545f64405127efdf0adb391c22a6dbf292e623f70e7c7107a9，与冻结坐标及实现回执中邻差目标的摘要一致。\n\nREADME 第 1 行去除标题标记后，与第 5、9、13 行一起逐项等于管理 content、英文翻译及预览对应的标题、陈述、来源、假设。登记中文的四项保留同一严格下界、先全称后存在的量词、半区间、当前项减下一项、末项减首项及素模原根。实际提交的邻差 request.json 的 SHA-256 为 bc0ccf431737b2a98d25656a10f6e61addfb0e6018aa8604b9765658eb8c28d7，登记相较该请求只在双语 translations 内补充主题显示字段，其余已提交的题面、Lean、引文和 targetRegistration 字段一致。两条参考文献的中英出处和定位均对齐 PDF。猜想引文记录 original-conjecture、两位提出者、year=2013 与 sourceYear=2020。评注引文单独指向有界核验。登记的 open-question、数论、组合、研究论文及猜想标签与原文体裁一致。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=10\n\n两向对应如下。取合格自然数 p,n，原文的排列给出 a(k−1)=i_k−1。其像域及双射性来自每个 1≤i_k≤n 恰出现一次。反向从任一 a 构造 i_k=(a(k−1)).val+1。模 p 约化在这个标签区间上单射，且整数的有向差映到 ZMod p 中相同的差。finRotate n 使位置 k−1 逐一指向下一位置并在末位回到零。由素性与 p−1>0，差值是原根当且仅当它的阶为 p−1，当且仅当满足 IsPrimitiveRoot 的幂等式及指数整除要求。因此见证和逐边条件可双向转换，落在全称参数域外的自然数对由蕴含前件排除。其中闭合与方向已分别用 p=17 的开路径失败例及 p=19 的反向边失败例复核。\n\n九条 README 与 Target 引文均为逐字子串，各有唯一 id 与对应 audit 条目。审核依据是固定文件、管理快照、按来源读取的 PDF 及少量独立模运算。实现回执用作版本和分支比对记录，其公开检索项未取得 HTTP 响应，故本结论限于来源一致性与署名审查。",
+  "source_digest": "1e04fd89df0d320286e3af2290d1d8c3d7ef67c36575915d21f3e44d4847b131",
+  "target_id": "proposition"
+}
