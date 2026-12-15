@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-035538-913F-SunHouPrimitiveCyclicDifferencesOnPrimeHalfIntervals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "693fdd32ee8790545f64405127efdf0adb391c22a6dbf292e623f70e7c7107a9",
+      "source": {
+        "revision": "62baf0d8adbf9a5439bdb7e83ded6a84f0e04e14",
+        "path": "README.md",
+        "sha256": "1e04fd89df0d320286e3af2290d1d8c3d7ef67c36575915d21f3e44d4847b131",
+        "authors": [
+          "Zhi-Wei Sun",
+          "Qing-Hu Hou"
+        ],
+        "locator": "Conjecture 3.5(ii), printed and PDF page 10, common odd-prime assumption and directed adjacent-difference assertion with threshold thirteen, dated 7 September 2013",
+        "prior_credit": "Sun and Hou posed the conjecture. Remark 3.5(a) reports a bounded check for part (ii) for primes below 545, restricted here to the directed-difference clause."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every such prime there exists a circular permutation $(i_1,\\ldots,i_n)$ of $1,\\ldots,n$ such that every directed difference $i_1-i_2,\\ldots,i_{n-1}-i_n,i_n-i_1$ is a primitive root modulo $p$.",
+          "title": "Sun–Hou Conjecture 3.5(ii) on primitive directed cyclic differences in the lower half of the nonzero residues",
+          "value": "A formal statement checks the current label minus its successor on every directed edge, including the last-to-first edge."
+        },
+        "zh": {
+          "statement": "证明或反驳：对每个这样的奇素数，都存在 $1,\\ldots,n$ 的循环排列 $(i_1,\\ldots,i_n)$，使 $i_1-i_2,\\ldots,i_{n-1}-i_n,i_n-i_1$ 都是模 $p$ 的原根。",
+          "title": "孙智伟与侯庆虎关于奇素数半区间有向循环邻差为原根的猜想 3.5(ii)",
+          "value": "形式化目标逐边检验当前项减下一项所得的有向差，包括末项减首项。"
+        }
+      }
+    }
+  }
 }
