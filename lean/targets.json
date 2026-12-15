@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "693fdd32ee8790545f64405127efdf0adb391c22a6dbf292e623f70e7c7107a9",
-      "source": {
-        "revision": "62baf0d8adbf9a5439bdb7e83ded6a84f0e04e14",
-        "path": "README.md",
-        "sha256": "1e04fd89df0d320286e3af2290d1d8c3d7ef67c36575915d21f3e44d4847b131",
-        "authors": [
-          "Zhi-Wei Sun",
-          "Qing-Hu Hou"
-        ],
-        "locator": "Conjecture 3.5(ii), printed and PDF page 10, common odd-prime assumption and directed adjacent-difference assertion with threshold thirteen, dated 7 September 2013",
-        "prior_credit": "Sun and Hou posed the conjecture. Remark 3.5(a) reports a bounded check for part (ii) for primes below 545, restricted here to the directed-difference clause."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove that for every such prime there exists a circular permutation $(i_1,\\ldots,i_n)$ of $1,\\ldots,n$ such that every directed difference $i_1-i_2,\\ldots,i_{n-1}-i_n,i_n-i_1$ is a primitive root modulo $p$.",
@@ -36,7 +23,44 @@
           "title": "孙智伟与侯庆虎关于奇素数半区间有向循环邻差为原根的猜想 3.5(ii)",
           "value": "形式化目标逐边检验当前项减下一项所得的有向差，包括末项减首项。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "p=13 被严格排除，p=15 因合性被排除，首个允许 p=17,n=8，p=19,n=9 同样允许。邻和分支从 p=23 开始。原文有限核验对本分支为 13<p<545 的素数，冻结全称范围无上界。位置 n−1 仍须检验指向位置 0 的有向边。",
+        "correspondence": {
+          "conclusion": "每个合格参数都有至少一个半区间排列，按该排列的所有 n 条有向循环边形成的差均为模 p 原根。边值可重复。README 与管理题面请读者证明或反驳这个闭合断言。",
+          "correspondence": "README 第 5、13 行和管理中英文题面先取任意合格素数，再选取排列，再检验全部差。Target 第 4–8 行分别以全称前件、∃ a : Fin n ≃ Fin n、∀ i : Fin n、逐项标签转换、finRotate 和 IsPrimitiveRoot 给出这三个层次与同一域运算。",
+          "definitions": "排列为 1,…,n 的双射枚举。用零基 Fin n 的下标加一给出纸面标签。循环后继按位置加一并回绕，差在 ZMod p 中由当前标签减后继标签。原根为素域非零乘法群的生成元，等价于乘法阶恰为 p−1。",
+          "hypotheses": "对任意 p,n∈ℕ，要求 Nat.Prime p、p=2n+1、13<p。等式保证 p 为奇数并唯一确定 n。三项合起来推出 p≥17、n≥8。",
+          "reviewer": "site-review-RuD4SzosPO0D7sSXHlSs0a_XqrQmGAoCoiZ3ZrGHmhk",
+          "scope": "来源的三个独立要求是全域循环邻和、半区间循环邻和、半区间有向循环邻差。登记定位到第三个要求，保留其共同奇素数前提。评注 3.5(a) 解释有限计算出处，评注 3.5(b) 记录乘法幂枚举中的互异性。https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+          "source_statement": "固定 PDF 及印刷第 10 页，猜想 3.5(ii)，题注 2013-09-07。保留共用前提 “Let p = 2n + 1 be an odd prime.” 与其后的邻差断言 “When p > 13, there is a circular permutation (i₁, …, iₙ) of 1, …, n such that all the n adjacent differences i₁ − i₂, i₂ − i₃, …, iₙ₋₁ − iₙ, iₙ − i₁ are primitive roots modulo p.” 论文由孙智伟撰写，猜想标题注明与侯庆虎共同提出。https://arxiv.org/pdf/1309.1679v9#page=10"
+        },
+        "dependencies": "冻结 Target 直接导入 Mathlib。对应性使用 Nat.Prime、Fin、Equiv、finRotate、ZMod 的强制转换及减法、IsPrimitiveRoot 的准确阶判据。独立断言的适用范围来自固定 PDF 的量词与阈值。",
+        "domains": "p,n∈ℕ。位置及标签下标为 Fin n，标签用正代表元集合 {1,…,n}。取模后的标签和边差在 ZMod p，原根的乘法阶在由非零元组成的群中计算。",
+        "evidence": {
+          "audit_sha256": "7d1edae1c48fde62b96bb7ff86f12c69e5b8d860c984d6a77f0de572755dc8d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ad0817107dbf5d640e60c0fd8924ac0dd3629ca54138f23ccd31c1bd6c8c39e"
+        },
+        "nonvacuity": "p=17 的排列 (1,4,7,2,5,8,3,6) 给出 (14,14,5,14,14,5,14,5)。5、14 的八次幂均为 16，十六次幂均为 1。p=19 的排列 (1,5,2,8,6,3,9,7,4) 给出 (15,3,13,2,3,13,2,3,3)，各差的阶均为 18。两个算例逐边包括回边。",
+        "preparer": "site-publication-62baf0d8adbf9a5439bdb7e83ded6a84f0e04e14",
+        "reviewer": "site-review-RuD4SzosPO0D7sSXHlSs0a_XqrQmGAoCoiZ3ZrGHmhk",
+        "source_sha256": "1e04fd89df0d320286e3af2290d1d8c3d7ef67c36575915d21f3e44d4847b131",
+        "target_digest": "693fdd32ee8790545f64405127efdf0adb391c22a6dbf292e623f70e7c7107a9"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun",
+          "Qing-Hu Hou"
+        ],
+        "locator": "Conjecture 3.5(ii), printed and PDF page 10, common odd-prime assumption and directed adjacent-difference assertion with threshold thirteen, dated 7 September 2013",
+        "path": "README.md",
+        "prior_credit": "Sun and Hou posed the conjecture. Remark 3.5(a) reports a bounded check for part (ii) for primes below 545, restricted here to the directed-difference clause.",
+        "revision": "62baf0d8adbf9a5439bdb7e83ded6a84f0e04e14",
+        "sha256": "1e04fd89df0d320286e3af2290d1d8c3d7ef67c36575915d21f3e44d4847b131"
+      },
+      "state": "ready",
+      "target_digest": "693fdd32ee8790545f64405127efdf0adb391c22a6dbf292e623f70e7c7107a9"
     }
   }
 }
